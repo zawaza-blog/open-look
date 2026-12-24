@@ -1,0 +1,30 @@
+# Red Hat Enterprise Linux 9 family. Rocky Linux 9 stands in for RHEL: Red Hat's
+# free container images do not carry the X servers these tests need, and RHEL 10
+# no longer ships them.
+FROM rockylinux/rockylinux:9
+RUN dnf install -y dnf-plugins-core epel-release && dnf config-manager --set-enabled crb \
+    && dnf install -y --setopt=install_weak_deps=False \
+    gcc gcc-c++ make cmake file gdb git-core python3 procps-ng pkgconf-pkg-config \
+    tar bzip2 gzip which findutils \
+    libX11-devel libXext-devel libXpm-devel libXrender-devel libXrandr-devel libXft-devel \
+    libtirpc-devel libnsl2-devel rpcgen rpcsvc-proto-devel mkfontscale \
+    libvterm-devel pango-devel fontconfig-devel libpng-devel libjpeg-turbo-devel zlib-devel \
+    ncurses ncurses-devel ncurses-term xorg-x11-server-Xvfb xorg-x11-server-Xephyr \
+    xorg-x11-utils xorg-x11-server-utils xorg-x11-xkb-utils xkeyboard-config xwd \
+    xdotool xclip ImageMagick vim-minimal vim-enhanced less glibc-all-langpacks tzdata \
+    dejavu-sans-fonts dejavu-sans-mono-fonts fira-code-fonts \
+    google-noto-sans-cjk-ttc-fonts google-noto-emoji-color-fonts \
+    nss atk at-spi2-atk at-spi2-core libXcomposite libXdamage libxkbcommon alsa-lib \
+    mesa-libgbm cups-libs gtk3 \
+    && dnf clean all
+# Neither RHEL 9 nor EPEL 9 packages libsixel, which cmdtool requires.
+RUN set -eu; cd /tmp; \
+    curl -fsSL -o sixel.tar.gz https://github.com/libsixel/libsixel/archive/refs/tags/v1.10.5.tar.gz; \
+    echo 'b6654928bd423f92e6da39eb1f40f10000ae2cc6247247fc1882dcff6acbdfc8  sixel.tar.gz' | sha256sum -c; \
+    mkdir sixel; tar -xzf sixel.tar.gz -C sixel --strip-components=1; cd sixel; \
+    dnf install -y meson ninja-build; \
+    meson setup build --prefix=/usr --libdir=lib64 --buildtype=release \
+        -Dtests=disabled -Dimg2sixel=disabled -Dsixel2png=disabled; \
+    ninja -C build install; ldconfig; rm -rf /tmp/sixel*
+ARG CI_UID=1000
+RUN useradd --uid "$CI_UID" --create-home --shell /bin/bash openlook

@@ -1,0 +1,57 @@
+name: Linux platforms
+
+# Full build and all tests on each distribution and processor type.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.system.name }} (${{ matrix.cpu.name }})
+    runs-on: ${{ matrix.cpu.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        system:
+          - { id: debian, name: Debian 13 }
+          - { id: opensuse, name: openSUSE Leap 16 }
+          - { id: redhat, name: Rocky 9 (Red Hat) }
+        cpu:
+          - { name: Intel/AMD 64, runner: ubuntu-24.04 }
+          - { name: ARM 64, runner: ubuntu-24.04-arm }
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Keep the MosaiX engine download
+        uses: actions/cache@v6
+        with:
+          path: build/docker/deps/downloads
+          key: cef-${{ runner.arch }}-${{ hashFiles('apps/mosaix/CMakeLists.txt') }}
+
+      - name: Build and test
+        run: ci/run.sh ${{ matrix.system.id }}
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ matrix.system.id }}-${{ runner.arch }}
+          path: |
+            build/ci-logs/
+            build/installed-smoke/
+            build/docker/*-smoke/
+            build/docker/terminal-test/
+          if-no-files-found: ignore

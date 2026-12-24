@@ -1,0 +1,17 @@
+# openSUSE Leap 16: build, X11 test and MosaiX runtime packages.
+FROM opensuse/leap:16.0
+RUN zypper --non-interactive install --no-recommends \
+    gcc gcc-c++ make cmake file gdb git-core python3 procps pkgconf-pkg-config \
+    ca-certificates-mozilla tar bzip2 gzip gawk findutils which binutils \
+    libX11-devel libXext-devel libXpm-devel libXrender-devel libXrandr-devel libXft-devel \
+    libtirpc-devel libnsl-devel rpcgen mkfontscale \
+    libvterm-devel pango-devel fontconfig-devel libsixel-devel libpng16-devel zlib-devel \
+    ncurses-devel ncurses-utils terminfo xorg-x11-server-Xvfb xorg-x11-server-extra \
+    xdpyinfo xprop xrdb xset xwininfo xwd setxkbmap xkbcomp xkeyboard-config \
+    xdotool xclip ImageMagick vim-small less glibc-locale timezone shadow \
+    dejavu-fonts google-noto-sans-cjk-fonts google-noto-coloremoji-fonts \
+    mozilla-nss libatk-1_0-0 libatk-bridge-2_0-0 libatspi0 libXcomposite1 libXdamage1 \
+    libxkbcommon0 libasound2 libgbm1 libcups2 libgtk-3-0 \
+    && zypper clean --all
+ARG CI_UID=1000
+RUN useradd --uid "$CI_UID" --create-home --shell /bin/bash openlook
