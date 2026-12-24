@@ -29,10 +29,21 @@ if(NOT mosaix_cef_ready AND NOT mosaix_cef_managed)
         "Configure with -DMOSAIX_CEF_ROOT= to use the managed download.")
 endif()
 if(NOT mosaix_cef_ready)
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+        set(mosaix_cef_platform linux64)
+        set(mosaix_cef_sha256 8beed3410b79aa4ae964bb7f955f08ac550eb2a377a6d12090be8bdb7de1369d)
+    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
+        set(mosaix_cef_platform linuxarm64)
+        set(mosaix_cef_sha256 0d52ceed3ec40244ad2d330a370968cd1fa1442191edb762cd8e3f2dd20e045f)
+    else()
+        message(FATAL_ERROR
+            "No managed CEF download for ${CMAKE_SYSTEM_PROCESSOR}. "
+            "Set MOSAIX_CEF_ROOT, or use -DOPENLOOK_BUILD_MOSAIX=OFF.")
+    endif()
     include(ExternalProject)
     ExternalProject_Add(mosaix_cef_download
-        URL "https://cef-builds.spotifycdn.com/cef_binary_${MOSAIX_CEF_VERSION}_linux64_minimal.tar.bz2"
-        URL_HASH SHA256=8beed3410b79aa4ae964bb7f955f08ac550eb2a377a6d12090be8bdb7de1369d
+        URL "https://cef-builds.spotifycdn.com/cef_binary_${MOSAIX_CEF_VERSION}_${mosaix_cef_platform}_minimal.tar.bz2"
+        URL_HASH SHA256=${mosaix_cef_sha256}
         TLS_VERIFY TRUE
         PREFIX "${CMAKE_BINARY_DIR}/deps/cef"
         DOWNLOAD_DIR "${CMAKE_BINARY_DIR}/deps/downloads"
