@@ -3,7 +3,7 @@ FROM debian:13
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential cmake file gdb git python3 procps pkg-config ca-certificates \
     libx11-dev libxext-dev libxpm-dev libxrender-dev libxrandr-dev libxft-dev \
-    libtirpc-dev libnsl-dev rpcsvc-proto xutils-dev libboost-dev \
+    libtirpc-dev xfonts-utils libboost-dev \
     libvterm-dev libpango1.0-dev libfontconfig1-dev libsixel-dev libpng-dev zlib1g-dev \
     ncurses-bin ncurses-term xvfb xserver-xephyr x11-utils x11-xserver-utils x11-apps \
     x11-xkb-utils xkb-data xdotool xclip imagemagick vim-tiny less locales tzdata \

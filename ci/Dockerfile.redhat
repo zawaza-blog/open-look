@@ -4,13 +4,13 @@
 FROM rockylinux/rockylinux:9
 RUN dnf install -y dnf-plugins-core epel-release && dnf config-manager --set-enabled crb \
     && dnf install -y --setopt=install_weak_deps=False \
-    gcc gcc-c++ make cmake file gdb git-core python3 procps-ng pkgconf-pkg-config \
+    gcc gcc-c++ make cmake file diffutils gdb git-core python3 procps-ng pkgconf-pkg-config \
     tar bzip2 gzip which findutils \
     libX11-devel libXext-devel libXpm-devel libXrender-devel libXrandr-devel libXft-devel \
-    libtirpc-devel libnsl2-devel rpcgen rpcsvc-proto-devel mkfontscale \
+    libtirpc-devel rpcsvc-proto-devel boost-devel mkfontscale mkfontdir \
     libvterm-devel pango-devel fontconfig-devel libpng-devel libjpeg-turbo-devel zlib-devel \
     ncurses ncurses-devel ncurses-term xorg-x11-server-Xvfb xorg-x11-server-Xephyr \
-    xorg-x11-utils xorg-x11-server-utils xorg-x11-xkb-utils xkeyboard-config xwd \
+    xorg-x11-utils xorg-x11-server-utils setxkbmap xkbcomp xkeyboard-config xwd \
     xdotool xclip ImageMagick vim-minimal vim-enhanced less glibc-all-langpacks tzdata \
     dejavu-sans-fonts dejavu-sans-mono-fonts fira-code-fonts \
     google-noto-sans-cjk-ttc-fonts google-noto-emoji-color-fonts \

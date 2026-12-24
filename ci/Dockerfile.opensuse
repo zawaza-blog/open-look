@@ -1,10 +1,10 @@
 # openSUSE Leap 16: build, X11 test and MosaiX runtime packages.
 FROM opensuse/leap:16.0
 RUN zypper --non-interactive install --no-recommends \
-    gcc gcc-c++ make cmake file gdb git-core python3 procps pkgconf-pkg-config \
+    gcc gcc-c++ make cmake file diffutils gdb git-core python3 procps pkgconf-pkg-config \
     ca-certificates-mozilla tar bzip2 gzip gawk findutils which binutils \
     libX11-devel libXext-devel libXpm-devel libXrender-devel libXrandr-devel libXft-devel \
-    libtirpc-devel libnsl-devel rpcgen mkfontscale \
+    libtirpc-devel rpcsvc-proto-devel libboost_headers-devel mkfontscale mkfontdir \
     libvterm-devel pango-devel fontconfig-devel libsixel-devel libpng16-devel zlib-devel \
     ncurses-devel ncurses-utils terminfo xorg-x11-server-Xvfb xorg-x11-server-extra \
     xdpyinfo xprop xrdb xset xwininfo xwd setxkbmap xkbcomp xkeyboard-config \

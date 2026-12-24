@@ -66,7 +66,6 @@ Requirements:
   Modern glibc no longer ships `<rpc/rpc.h>` at the top level; headers
   live under `/usr/include/tirpc` and CMake adds that include path.
 - Boost
-- `libnsl` development library for the NIS client interface
 - `libXrandr` development library for xrandr to allow the capture of events
 - Standard C math library (`libm`, usually provided by libc toolchain)
 - Terminfo compiler (`tic`, provided by ncurses)
@@ -83,8 +82,8 @@ Debian/Ubuntu:
 ```bash
 sudo apt update
 sudo apt install -y build-essential cmake libx11-dev libxext-dev libxpm-dev \
-  libxrender-dev libtirpc-dev xutils-dev ncurses-bin ncurses-term libboost-dev \
-  libnsl-dev libxrandr-dev pkg-config libvterm-dev libpango1.0-dev \
+  libxrender-dev libtirpc-dev xfonts-utils ncurses-bin ncurses-term libboost-dev \
+  libxrandr-dev pkg-config libvterm-dev libpango1.0-dev \
   libfontconfig1-dev libsixel-dev libpng-dev zlib1g-dev fonts-firacode \
   fonts-noto-cjk fonts-noto-color-emoji
 ```
@@ -94,7 +93,7 @@ Fedora:
 ```bash
 sudo dnf install -y gcc gcc-c++ make cmake libX11-devel libXext-devel libXpm-devel libXrender-devel \
   libtirpc-devel mkfontscale mkfontdir xset fontconfig ncurses boost-devel git-core \
-  libXrandr-devel libnsl2-devel rpcsvc-proto-devel quota-devel pkgconf-pkg-config \
+  libXrandr-devel rpcsvc-proto-devel quota-devel pkgconf-pkg-config \
   libvterm-devel pango-devel fontconfig-devel libsixel-devel libpng-devel zlib-devel \
   fira-code-fonts google-noto-color-emoji-fonts
 ```
@@ -105,11 +104,16 @@ and [libsixel-devel](https://packages.fedoraproject.org/pkgs/libsixel/).
 RHEL-family package names and repository availability vary by release; use the
 dependency list above rather than assuming the Fedora command applies unchanged.
 
+`ci/Dockerfile.debian`, `ci/Dockerfile.opensuse` and `ci/Dockerfile.redhat` hold
+the tested package lists for Debian 13, openSUSE Leap 16 and Rocky Linux 9
+(Red Hat Enterprise Linux 9). Red Hat 9 has no libsixel package, so its file
+builds libsixel from source.
+
 Arch Linux:
 
 ```bash
 sudo pacman -S --needed base-devel cmake libx11 libxext libxpm libxrender libtirpc xorg-mkfontscale \
-  ncurses boost libnsl libxrandr rpcsvc-proto xorg-xset xorg-xlsfonts pkgconf \
+  ncurses boost libxrandr rpcsvc-proto xorg-xset xorg-xlsfonts pkgconf \
   libvterm pango fontconfig libsixel libpng zlib ttf-fira-code noto-fonts-cjk noto-fonts-emoji
 ```
 
@@ -148,6 +152,17 @@ with the tested installation archive and checksum attached as release assets.
 Manual runs build, test, and upload an Actions artifact without publishing a
 release. The release job runs only after the build succeeds and is the only
 job with permission to write repository contents.
+
+### Platform tests
+
+The **Linux platforms** workflow runs on every branch push and pull request. It
+does the full build and runs every project test on Debian 13, openSUSE Leap 16
+and Rocky Linux 9, each on x86-64 and arm64. To run one of them locally with
+Docker, on the processor type of your machine:
+
+```bash
+ci/run.sh debian     # or opensuse, redhat
+```
 
 ### Build and debug with Docker
 
@@ -383,7 +398,7 @@ Scrollback holds up to 10,000 lines; it is separate from persistent shell histor
 Use `cmdtool -e program args...` to run a program, or `cmdtool -I command` to
 send an initial command to the shell. `cmdtool -Ww 110 -Wh 45` opens a larger
 terminal. The X resource `cmdtool.terminalFont` selects a Pango font description
-(default `Fira Code 11`); standard `-fg` and `-bg` options set default colors.
+(default `Fira Code 11`, or the system monospace font when Fira Code is missing); standard `-fg` and `-bg` options set default colors.
 
 `cmdtool --legacy` retains the original editable transcript and its options;
 `shelltool` also keeps the historical terminal. Public XView TTY and TERMSW
