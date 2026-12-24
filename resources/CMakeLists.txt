@@ -82,7 +82,7 @@ add_custom_target(openlook_resources ALL
             "${PROJECT_SOURCE_DIR}/config/openwin-menu"
             "${OPENLOOK_RUNTIME_CONFIG_DIR}/openwin-menu"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${PROJECT_SOURCE_DIR}/config/openwin-menu-programs"
+            "${OPENLOOK_PROGRAMS_MENU}"
             "${OPENLOOK_RUNTIME_CONFIG_DIR}/openwin-menu-programs"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${PROJECT_SOURCE_DIR}/config/openwin-menu-demo"
@@ -122,7 +122,7 @@ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bitmaps"
 install(DIRECTORY "${OPENWINHOME_FONT_DIR}/" DESTINATION share/fonts/openlook)
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/locale/" DESTINATION share/locale)
 install(FILES "${PROJECT_SOURCE_DIR}/config/openwin-menu"
-              "${PROJECT_SOURCE_DIR}/config/openwin-menu-programs"
+              "${OPENLOOK_PROGRAMS_MENU}"
               "${PROJECT_SOURCE_DIR}/config/openwin-menu-demo"
     DESTINATION "${OPENLOOK_SYSCONFDIR}")
 install(FILES "${PROJECT_SOURCE_DIR}/config/Xdefaults"

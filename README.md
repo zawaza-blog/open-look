@@ -134,7 +134,7 @@ cmake --build build -j"$(nproc)"
 ### Build with GitHub Actions
 
 The **Build OpenLook** workflow compiles the full Linux x86_64 project,
-including MosaiX, using the same Docker build described below. It runs when
+without MosaiX, using the same Docker build described below. It runs when
 a tag matching `v<number>.<number>.<number>` is pushed, for example `v1.2.3`
 or `v12.34.56`. Prerelease suffixes and ordinary branch pushes do not trigger it.
 
@@ -215,7 +215,9 @@ timezone. The Docker image includes `tzdata` for daylight-saving rules.
 The equivalent command is `openlook-regional --timezone Europe/Ljubljana`;
 `openlook-regional --session clock` launches an individual app with saved settings.
 
-MosaiX is included in the full build. Docker builds use the pinned CEF
+MosaiX, a web browser, is not built by default: its engine is a precompiled
+Chromium library (CEF) that is downloaded, not built from this source. Configure
+with `-DOPENLOOK_BUILD_MOSAIX=ON` to include it. Docker builds then use the pinned CEF
 distribution under `build/docker/deps/cef/source`, downloading it on first
 use and reusing it afterward. The Docker helper resets `MOSAIX_CEF_ROOT`
 so paths from temporary containers cannot break F5. For native builds,
@@ -261,7 +263,7 @@ this session for trusted development content. Native launches retain the
 sandbox unless explicitly started with `--no-sandbox` or that environment
 variable. Restart F5 after changing the Docker launch environment.
 
-After building, run `bash tests/run-mosaix-smoke.sh` to check menu-style
+After building with MosaiX, run `bash tests/run-mosaix-smoke.sh` to check menu-style
 startup, compact toolbar resizing, dialog centering, JavaScript rendering,
 vertical/horizontal scrollbar dragging, wheel synchronization,
 certificate database initialization, relaunch, and both
@@ -548,7 +550,7 @@ nested Xephyr session on `:2`. Native debugging requires GDB, Xephyr, and
 X11 utilities (`xdpyinfo`, `xrdb`, `xset`, and `xprop`) on the host, alongside
 the VS Code C/C++ extension. Use the Docker profile described above when
 those tools are provided by the container. Launch applications from its Programs menu.
-The Programs menu launches File Manager, MosaiX, Command Tool, Clock, Text Editor,
+The Programs menu launches File Manager, MosaiX (when built), Command Tool, Clock, Text Editor,
 and Properties. The Workspace menu also offers Refresh, Restart WM, Reread Menu
 File, Save Window Layout (`xtoolplaces`, writing to `~/.xtoolplaces`), Restart,
 and Shutdown, with separators between groups. `olwmslave` is a window-manager

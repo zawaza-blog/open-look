@@ -1,4 +1,4 @@
-# Debian 13: build, X11 test and MosaiX runtime packages.
+# Debian 13: build and X11 test packages.
 FROM debian:13
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential cmake file gdb git python3 procps pkg-config ca-certificates \
@@ -8,8 +8,6 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     ncurses-bin ncurses-term xvfb xserver-xephyr x11-utils x11-xserver-utils x11-apps \
     x11-xkb-utils xkb-data xdotool xclip imagemagick vim-tiny less locales tzdata \
     fonts-dejavu-core fonts-firacode fonts-noto-cjk fonts-noto-color-emoji \
-    libnss3 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libxcomposite1 libxdamage1 \
-    libxkbcommon0 libasound2 libgbm1 libcups2 libgtk-3-0 \
     && rm -rf /var/lib/apt/lists/*
 RUN set -eu; for l in en_US en_GB de_DE fr_FR it_IT es_ES sl_SI; do \
         localedef -i "$l" -f UTF-8 "$l.UTF-8"; done

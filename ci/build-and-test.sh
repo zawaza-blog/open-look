@@ -5,7 +5,6 @@ cd "$(dirname "$0")/.."
 build="$PWD/build/docker"
 logs="$PWD/build/ci-logs"
 export LC_ALL=C.UTF-8
-export MOSAIX_DISABLE_SANDBOX=1
 ulimit -n 1024
 ulimit -c 0
 
@@ -54,9 +53,6 @@ done
 for name in calculator filemgr resize virtual-desktop; do
     check "$name" bash "tests/run-$name-smoke.sh" --inside
 done
-if [[ -x "$build/runtime/bin/mosaix" ]]; then
-    check mosaix bash tests/run-mosaix-smoke.sh --inside
-fi
 if ((${#failed[@]})); then
     echo "Failed: ${failed[*]}" >&2
     exit 1

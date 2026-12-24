@@ -35,12 +35,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Keep the MosaiX engine download
-        uses: actions/cache@v6
-        with:
-          path: build/docker/deps/downloads
-          key: cef-${{ runner.arch }}-${{ hashFiles('apps/mosaix/CMakeLists.txt') }}
-
       - name: Build and test
         run: ci/run.sh ${{ matrix.system.id }}
 

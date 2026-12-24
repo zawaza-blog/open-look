@@ -133,6 +133,18 @@ add_custom_target(openlook_headers ALL
     COMMENT "Staging OpenLook public headers into ${OPENWINHOME_STAGE_INCLUDE_DIR}"
 )
 
+# MosaiX embeds a precompiled Chromium engine (CEF), so it is only built on request.
+option(OPENLOOK_BUILD_MOSAIX "Build MosaiX (downloads precompiled CEF unless MOSAIX_CEF_ROOT is set)" OFF)
+
+# Offer MosaiX in the Programs menu only when it is built.
+set(OPENLOOK_PROGRAMS_MENU "${CMAKE_BINARY_DIR}/openwin-menu-programs")
+if(OPENLOOK_BUILD_MOSAIX)
+    set(OPENLOOK_MOSAIX_MENU_ENTRY "\"MosaiX...\"\t\t\texec \"$OPENWINHOME/bin/mosaix\"\n")
+else()
+    set(OPENLOOK_MOSAIX_MENU_ENTRY "")
+endif()
+configure_file(config/openwin-menu-programs.in "${OPENLOOK_PROGRAMS_MENU}" @ONLY)
+
 # Add subdirectories
 add_subdirectory(resources)
 add_subdirectory(lib)

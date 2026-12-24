@@ -14,8 +14,6 @@ RUN dnf install -y dnf-plugins-core epel-release && dnf config-manager --set-ena
     xdotool xclip ImageMagick vim-minimal vim-enhanced less glibc-all-langpacks tzdata \
     dejavu-sans-fonts dejavu-sans-mono-fonts fira-code-fonts \
     google-noto-sans-cjk-ttc-fonts google-noto-emoji-color-fonts \
-    nss atk at-spi2-atk at-spi2-core libXcomposite libXdamage libxkbcommon alsa-lib \
-    mesa-libgbm cups-libs gtk3 \
     && dnf clean all
 # Neither RHEL 9 nor EPEL 9 packages libsixel, which cmdtool requires.
 RUN set -eu; cd /tmp; \

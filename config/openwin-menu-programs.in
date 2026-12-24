@@ -7,7 +7,7 @@
 "Programs" TITLE PIN
 
 "File Manager..."		exec $OPENWINHOME/bin/filemgr -C
-"MosaiX..."			exec "$OPENWINHOME/bin/mosaix"
+@OPENLOOK_MOSAIX_MENU_ENTRY@
 
 "Command Tool..." 		exec $OPENWINHOME/bin/cmdtool
 "Clock..."			exec $OPENWINHOME/bin/clock
