@@ -20,23 +20,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Compile the full project
-        run: bash .vscode/openlook-docker.sh build
-
-      - name: Check the installation tree
-        run: python3 tests/check-install-tree.py bin
-
-      - name: Test the installed applications
-        run: bash tests/run-installed-smoke.sh
+      - name: Build and test on Debian 13
+        run: ci/run.sh debian
 
       - name: Upload test failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: installed-smoke-diagnostics
+          name: build-diagnostics
           path: |
-            build/installed-smoke/*.log
-            build/installed-smoke/*.png
+            build/ci-logs/
+            build/installed-smoke/
+            build/docker/*-smoke/
+            build/docker/terminal-test/
           if-no-files-found: ignore
 
       - name: Archive the installation tree

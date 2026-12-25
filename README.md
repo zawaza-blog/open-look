@@ -134,7 +134,9 @@ cmake --build build -j"$(nproc)"
 ### Build with GitHub Actions
 
 The **Build OpenLook** workflow compiles the full Linux x86_64 project,
-without MosaiX, using the same Docker build described below. It runs when
+without MosaiX, in the official Debian 13 image (`ci/run.sh debian`), and runs
+every project test before packaging. The package therefore needs a system with
+libraries at least as new as those in Debian 13. The workflow runs when
 a tag matching `v<number>.<number>.<number>` is pushed, for example `v1.2.3`
 or `v12.34.56`. Prerelease suffixes and ordinary branch pushes do not trigger it.
 
